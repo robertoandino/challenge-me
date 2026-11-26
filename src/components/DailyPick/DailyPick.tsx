@@ -18,5 +18,20 @@ const LABELS: Record<DailyPickState, string> = {
 function DailyPick({ challenge, state, onStart }: DailyPickProps)  {
     if (!challenge) return null;
 
-    
+    return (
+        <section className={`dp dp-${state}`} aria-label="Today's pick">
+            <div className="dp-text">
+                <p className="dp-label">{LABELS[state]}</p>
+                <p className="dp-challenge">{challenge.text}</p>
+            </div>
+
+            {state === "available" && (
+                <button type="button" className="dp-btn" onClick={onStart}>
+                    Do this one
+                </button>
+            )}
+        </section>
+    )
 }
+
+export default DailyPick;
