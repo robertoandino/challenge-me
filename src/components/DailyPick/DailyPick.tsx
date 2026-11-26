@@ -14,3 +14,9 @@ const LABELS: Record<DailyPickState, string> = {
     active: "Today's pick · in progress",
     done: " ✓ Today's pick · done",
 };
+
+function DailyPick({ challenge, state, onStart }: DailyPickProps)  {
+    if (!challenge) return null;
+
+    
+}
