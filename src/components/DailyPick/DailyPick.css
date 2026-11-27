@@ -56,3 +56,22 @@
     outline: 2px solid var(--cm-accent);
     outline-offset: 3px;
 }
+
+.dp-done {
+    border-style: solid;
+    border-color: var(--cm-line);
+}
+
+.dp-done, .dp-label {
+    color: var(--cm-muted);
+}
+
+.dp-done .dp-challenge {
+    color: var(--cm-muted);
+}
+
+@media (max-width: 520px) {
+    .dp-btn {
+        width: 100%;
+    }
+}
