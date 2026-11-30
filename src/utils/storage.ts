@@ -22,7 +22,12 @@ export const DEFAULT_CHALLENGE = "Time to train";
 // v4: every completion is saved as an event (completions) instead of a count and a set of dates.
 export const STATE_VERSION = 4;
 
-
+// One finished cahllenge. challengeId is null for completions recorded before ids were tracked.
+export interface Completion {
+    challengeId: number | null;
+    date: string; // local YYYY-MM-DD
+    points: number; // what it earned at the time
+}
 
 export interface ChallengeState {
     version: number;
