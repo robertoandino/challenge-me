@@ -16,8 +16,13 @@ export const DIFFICULTIES: readonly Difficulty[] = ["easy", "medium", "hard"];
 export const DEFAULT_CHALLENGE = "Time to train";
 
 // Bump when the saved shape changes, and add a migration in loadChallengeState.
-// v1: history held challenge text. v2: history holds challenge ids.
-export const STATE_VERSION = 2;
+// v1: history held challenge text. 
+// v2: history holds challenge ids.
+// v3: the current challenge is an id too, and the day the daily pick was finished is saved.
+// v4: every completion is saved as an event (completions) instead of a count and a set of dates.
+export const STATE_VERSION = 4;
+
+
 
 export interface ChallengeState {
     version: number;
