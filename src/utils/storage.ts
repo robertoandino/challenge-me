@@ -91,6 +91,13 @@ export function calcStreak(dates: ReadonlySet<string>): number {
 
 /* Challenge State */
 
+// Two challenges were reworded when the list was cleaned up. Their ids did not change,
+// so older saves that hold the old wording still resolve.
+const LEGACY_TEXT: Record<string, number> = {
+    "Hold a wall sit for 20 minutes": 15,
+    "Write full page about a challenge you're facing and how to solve it": 22,
+};
+
 // v1 saves stored text, so look the ids up. Anything that no longer exists is dropped.
 const toIds = (history: unknown[]): number[] =>
     history
