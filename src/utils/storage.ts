@@ -31,14 +31,16 @@ export interface Completion {
 
 export interface ChallengeState {
     version: number;
-    currentChallenge: string;
+    currentChallengeId: number | null; // the text is looked up from the challenge list.
     difficulty: Difficulty;
     selectedCategory: ChallengeCategory | "all";
     challengeHistory: number[]; // ids of challenges, newest first.
+    completions: Completion[]; // the streak, counts and points are all derived from these
     completedDates: string[]; // local YYYY-MM-DD; the streak is derived from these
     completedCount: number;
     hasGenerated: boolean;
     isChallengeCompleted: boolean;
+    dailyDoneDate: string | null; // local YYYY-MM-DD on which today's pick was completed. 
 }
 
 /* LocalStorage (never throws) */
