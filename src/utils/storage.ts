@@ -110,6 +110,16 @@ const toIds = (history: unknown[]): number[] =>
         .map((h) => (typeof h === "number" ? h : idFromText(h)))
         .filter((id): id is number => typeof id !== null);
 
+const isCompletion = (c: unknown): c is Completion => {
+    if (typeof c !== "object" || c === null) return false;
+    const x = c as Record<string, unknown>;
+    return (
+        typeof x.date === "string" &&
+        typeof x.points === "number" &&
+        (x.challengeId === null || typeof x.challengeId === "number")
+    );
+};
+
 export function loadChallengeState(): ChallengeState {
     const s = readJSON<Partial<Omit<ChallengeState, "challengeHistory">> & { challengeHistory?: unknown[] }>(
         KEYS.challengeState,
