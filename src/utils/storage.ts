@@ -98,6 +98,12 @@ const LEGACY_TEXT: Record<string, number> = {
     "Write full page about a challenge you're facing and how to solve it": 22,
 };
 
+// Old saves stored challenge text, so look the id up. Anything that no longer exists gives null.
+const idFromText = (text: unknown): number | null => {
+    if (typeof text !== "string") return null;
+    return challenges.find((c) => c.text === text)?.id ?? LEGACY_TEXT[text] ?? null;
+};
+
 // v1 saves stored text, so look the ids up. Anything that no longer exists is dropped.
 const toIds = (history: unknown[]): number[] =>
     history
