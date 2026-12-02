@@ -107,8 +107,8 @@ const idFromText = (text: unknown): number | null => {
 // v1 saves stored text, so look the ids up. Anything that no longer exists is dropped.
 const toIds = (history: unknown[]): number[] =>
     history
-        .map((h) => (typeof h === "number" ? h : challenges.find((c) => c.text === h)?.id))
-        .filter((id): id is number => typeof id === "number");
+        .map((h) => (typeof h === "number" ? h : idFromText(h)))
+        .filter((id): id is number => typeof id !== null);
 
 export function loadChallengeState(): ChallengeState {
     const s = readJSON<Partial<Omit<ChallengeState, "challengeHistory">> & { challengeHistory?: unknown[] }>(
