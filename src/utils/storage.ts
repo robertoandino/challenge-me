@@ -126,6 +126,9 @@ const migrateCompletions = (dates: unknown, count: unknown): Completion[] => {
     const days = Array.isArray(dates) ? dates.filter((d): d is string => typeof d === "string") : [];
     const events: Completion[] = days.map((date) => ({ challengeId: null, date, points: 0}));
 
+    const last = days[days.length - 1];
+    const total = typeof count === "number" ? count : events.length;
+    while (last !== undefined && events.length < total) events.push({ challengeId: null, date: last, points: 0 });
 
     return events;
 }
