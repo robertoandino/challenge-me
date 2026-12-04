@@ -120,6 +120,16 @@ const isCompletion = (c: unknown): c is Completion => {
     );
 };
 
+// Before v4 only a count and a set of dates were saved. Turn them into events with no id and no points,
+// so the streak and the completed count stay exactly as they were.
+const migrateCompletions = (dates: unknown, count: unknown): Completion[] => {
+    const days = Array.isArray(dates) ? dates.filter((d): d is string => typeof d === "string") : [];
+    const events: Completion[] = days.map((date) => ({ challengeId: null, date, points: 0}));
+
+
+    return events;
+}
+
 export function loadChallengeState(): ChallengeState {
     const s = readJSON<Partial<Omit<ChallengeState, "challengeHistory">> & { challengeHistory?: unknown[] }>(
         KEYS.challengeState,
