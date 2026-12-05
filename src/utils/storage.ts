@@ -133,6 +133,11 @@ const migrateCompletions = (dates: unknown, count: unknown): Completion[] => {
     return events;
 }
 
+export const completedDatesOf = (completions: readonly Completion[]): Set<string> =>
+    new Set(completions.map((c) => c.date));
+
+
+
 export function loadChallengeState(): ChallengeState {
     const s = readJSON<Partial<Omit<ChallengeState, "challengeHistory">> & { challengeHistory?: unknown[] }>(
         KEYS.challengeState,
