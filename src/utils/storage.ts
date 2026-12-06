@@ -36,8 +36,6 @@ export interface ChallengeState {
     selectedCategory: ChallengeCategory | "all";
     challengeHistory: number[]; // ids of challenges, newest first.
     completions: Completion[]; // the streak, counts and points are all derived from these
-    completedDates: string[]; // local YYYY-MM-DD; the streak is derived from these
-    completedCount: number;
     hasGenerated: boolean;
     isChallengeCompleted: boolean;
     dailyDoneDate: string | null; // local YYYY-MM-DD on which today's pick was completed. 
@@ -158,14 +156,16 @@ export function loadChallengeState(): ChallengeState {
 
     return {
         version: STATE_VERSION,
-        currentChallenge: s.currentChallenge || DEFAULT_CHALLENGE,
+        currentChallengeId,
         difficulty: DIFFICULTIES.includes(s.difficulty as Difficulty) ? (s.difficulty as Difficulty) : "easy",
         selectedCategory: s.selectedCategory || "all",
         challengeHistory: Array.isArray(s.challengeHistory) ? toIds(s.challengeHistory) : [],
-        completedDates: Array.isArray(s.completedDates) ? s.completedDates : [],
-        completedCount: s.completedCount ?? 0,
-        hasGenerated: !!s.hasGenerated,
+        completions: Array.isArray(s.completions)
+            ? s.completions.filter(isCompletion)
+            : migrateCompletions(s.completedDates, s.completedCount),
+        hasGenerated: !!s.hasGenerated && currentChallengeId !== null,
         isChallengeCompleted: !!s.isChallengeCompleted,
+        dailyDoneDate: typeof s.dailyDoneDate === "string" ? s.dailyDoneDate : null,
     };
 }
 
