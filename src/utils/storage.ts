@@ -150,7 +150,11 @@ export function loadChallengeState(): ChallengeState {
             }
         >(KEYS.challengeState, {});
 
-
+    const saveId = s.currentChallengeId;
+    const currentChallengeId = 
+        typeof saveId === "number" && challenges.some((c) => c.id === saveId)
+            ? saveId
+            : idFromText(s.currentChallenge); // v1/v2 saves 
 
     return {
         version: STATE_VERSION,
