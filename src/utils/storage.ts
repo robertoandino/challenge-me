@@ -142,11 +142,15 @@ export const totalPoints = (completions: readonly Completion[]): number =>
 export function loadChallengeState(): ChallengeState {
     const s = readJSON
         <Partial<Omit<ChallengeState, "challengeHistory" | "completions">> & {
-             challengeHistory?: unknown[] 
+             challengeHistory?: unknown[];
+             currentChallenge?: unknown;
+             completions?: unknown;
+             completedDates?: unknown; // v1 to v3
+             completedCount?: unknown; // v1 to v3 
             }
         >(KEYS.challengeState, {});
 
-        
+
 
     return {
         version: STATE_VERSION,
