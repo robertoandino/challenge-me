@@ -140,10 +140,13 @@ export const totalPoints = (completions: readonly Completion[]): number =>
     completions.reduce((sum, c) => sum + c.points, 0);
 
 export function loadChallengeState(): ChallengeState {
-    const s = readJSON<Partial<Omit<ChallengeState, "challengeHistory">> & { challengeHistory?: unknown[] }>(
-        KEYS.challengeState,
-        {}
-    );
+    const s = readJSON
+        <Partial<Omit<ChallengeState, "challengeHistory" | "completions">> & {
+             challengeHistory?: unknown[] 
+            }
+        >(KEYS.challengeState, {});
+
+        
 
     return {
         version: STATE_VERSION,
