@@ -6,6 +6,7 @@ import "./StreakWeek.css";
 interface StreakWeekProps {
     streak: number;
     completed: number;
+    points: number;
     completedDates: ReadonlySet<string>;
     showReaction: boolean;
     onReact: () => void;
@@ -13,7 +14,7 @@ interface StreakWeekProps {
 
 const WEEKDAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
 
-function StreakWeek({ streak, completed, completedDates, showReaction, onReact }: StreakWeekProps){
+function StreakWeek({ streak, completed, points, completedDates, showReaction, onReact }: StreakWeekProps){
     
     const doneToday = completedDates.has(dateKey());
 
@@ -79,7 +80,7 @@ function StreakWeek({ streak, completed, completedDates, showReaction, onReact }
                     ))}
                 </ol>
                 <p className="sw-msg">{message}</p>
-                <p className="sw-total">{completed} completed in total</p>
+                <p className="sw-total">{completed} · {points} points</p>
             </div>
         </section>
     )
