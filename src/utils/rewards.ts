@@ -25,6 +25,14 @@ export function rewardFor(
     today: string,
     completions: readonly Completion[]
 ): Reward {
+    const todays = completions.filter((c) => c.date === today);
 
-    return 0;
+    // the same challenge twice in one day only pays once.
+    if (todays.some((c) => c.challengeId === challengeId)) return { points: 0, reason: "repeat"};
+
+    if (todays.filter((c) => c.points > 0).length >= MAX_REWARDED_PER_DAY) {
+        return { points: 0, reason: "daily-limit" };
+    }
+
+    return { points: POINTS[difficulty], reason: "ok" };
 }
