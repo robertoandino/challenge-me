@@ -17,3 +17,14 @@ export interface Reward {
     points: number;
     reason: RewardReason;
 }
+
+/** Points for completing this challenge now, given everything completed so far. */
+export function rewardFor(
+    difficulty: Difficulty,
+    challengeId: number,
+    today: string,
+    completions: readonly Completion[]
+): Reward {
+
+    return 0;
+}
