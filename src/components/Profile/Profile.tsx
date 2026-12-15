@@ -1,14 +1,18 @@
-import { useMemo, useState, useEffect} from "react";
+import { useMemo, useState, useEffect, type FormEvent } from "react";
+import "../../styles/theme.css";
 import "./Profile.css";
 import { TrainingLog } from '../../types/TrainingLog.ts';
+import { challenges } from "../../data/challenges";
 import {
     KEYS,
     calcStreak,
+    completedDatesOf,
     dateKey,
     loadChallengeState,
     loadTheme,
     readJSON,
     saveTheme,
+    totalPoints,
     writeJSON,
     type Theme,
 } from "../../utils/storage";
