@@ -117,6 +117,7 @@ function Profile() {
         return { cells, weeklyDone };
     }, [logs, completedDates]);
 
+    const points = useMemo(() => totalPoints(challengeState.completions), [challengeState]);
     const activeDays = cells.filter((c) => c.count > 0).length;
     const weeklyPct = Math.min(100, Math.round((weeklyDone / weeklyGoal) * 100));
     const unlockedCount = BADGES.filter((b) => b.isUnlocked(stats)).length;
@@ -137,12 +138,12 @@ function Profile() {
         setIsEditing(true);
     };
 
-    const saveProfile = (e: React.FormEvent) => {
+    const saveProfile = (e: FormEvent) => {
         e.preventDefault();
         const next = { name: draft.name.trim(), bio: draft.bio.trim() };
         if (!next.name) return;
         setProfile(next);
-        writeJSON("profile", next);
+        writeJSON(KEYS.profile, next);
         setIsEditing(false);
     };
 
