@@ -63,22 +63,21 @@ function Profile() {
     const [theme, setTheme] = useState<Theme>(loadTheme);
 
     const [profile, setProfile] = useState(() =>
-        readJSON("profile", { name: "John Smith", bio: "Athlete" })
+        readJSON(KEYS.profile, { name: "John Smith", bio: "Athlete" })
     );
     const [isEditing, setIsEditing] = useState(false)
     const [draft, setDraft] = useState(profile);
 
-    const [weeklyGoal, setWeeklyGoal] = useState<number>(() => readJSON("weeklyGoal", 5));
+    const [weeklyGoal, setWeeklyGoal] = useState<number>(() => readJSON(KEYS.weeklyGoal, 5));
     const [showAll, setShowAll] = useState(false);
 
     //Read once on mount: Home writes challengeState. The streak is derived from completed dates.
     const [challengeState] = useState(loadChallengeState);
-    const completedDates = useMemo(() => new Set(challengeState.completedDates), [challengeState]);
+    const completedDates = useMemo(() => completedDatesOf(challengeState.completions), [challengeState]);
     const stats: Stats = useMemo(
-        () => ({ streak: calcStreak(completedDates), completed: challengeState.completedCount }),
+        () => ({ streak: calcStreak(completedDates), completed: challengeState.completions.length }),
         [completedDates, challengeState]
     );
-
 
     const [logs] = useState<TrainingLog[]>(() => {
         const stored = readJSON<TrainingLog[]>(KEYS.trainingLogs, []);
