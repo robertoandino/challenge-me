@@ -273,6 +273,10 @@ function Profile() {
                         <p className="pf-muted">challenges completed</p>
                     </div>
                     <div>
+                        <p className="pf-big">{points}</p>
+                        <p className="pf-muted">points earned</p>
+                    </div>
+                    <div>
                         <p className="pf-big">{activeDays}</p>
                         <p className="pf-muted">active days, last {WEEKS} weeks</p>
                     </div>
