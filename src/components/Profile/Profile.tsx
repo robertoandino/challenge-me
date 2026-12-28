@@ -346,7 +346,12 @@ function Profile() {
                                 {visibleLogs.map((log) => (
                                     <li key={log.id} className="pf-entry">
                                         <div className="pf-entry-top">
-                                            <time className="pf-muted">{log.date}</time>
+                                            <span className="pf-entry-when">
+                                                <time className="pf-muted">{log.date}</time>
+                                                {categoryOf(log.challengeId) && (
+                                                    <span className="pf-entry-cat">{categoryOf(log.challengeId)}</span>
+                                                )}
+                                            </span>
                                             <span className="pf-dots" aria-label={`Difficulty ${log.difficulty}`}>
                                                 {"●".repeat(Math.max(0, Math.min(10, log.difficulty)))}
                                             </span>
