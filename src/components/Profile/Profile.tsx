@@ -307,7 +307,7 @@ function Profile() {
                         >
                             <div className="pf-bar-fill" style={{ width: `${weeklyPct}%`}} />
                         </div>
-                        <p className="pf-muted">this week's goal</p>
+                        <p className="pf-muted">active days this week</p>
                     </div>
                 </section>
 
@@ -321,7 +321,7 @@ function Profile() {
                             const unlocked = b.isUnlocked(stats);
                             return (
                                 <li key={b.id} className={`pf-badge${unlocked ? "on" : ""}`} >
-                                    <span className="pf-badge-icon">{b.icon}</span>
+                                    <span className="pf-badge-icon" aria-hidden="true">{b.icon}</span>
                                     <span className="pf-badge-text">
                                         <span className="pf-badge-label">{b.label}</span>
                                         {!unlocked && <span className="pf-badge-hint">{b.hint}</span>}
