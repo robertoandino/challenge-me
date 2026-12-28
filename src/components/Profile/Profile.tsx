@@ -59,6 +59,9 @@ const formatDay = (d: Date) =>
 const WEEKS = 12;
 const PREVIEW_COUNT = 5;
 
+// Logs saved before challenge ids existed have no category, so this can be undefined.
+const categoryOf = (challengeId?: number) => challenges.find((c) => c.id === challengeId)?.category;
+
 function Profile() {
     const [theme, setTheme] = useState<Theme>(loadTheme);
 
