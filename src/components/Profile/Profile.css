@@ -419,6 +419,21 @@
     gap: 12px;
 }
 
+.pf-entry-when {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.pf-entry-cat {
+    padding: 2px 10px;
+    font-size: 0.75rem;
+    text-transform: capitalize;
+    color: var(--pf-text);
+    background: var(--pf-h0);
+    border-radius: 999px;
+}
+
 .pf-dots {
     color: var(--pf-accent);
     font-size: 0.625rem;
