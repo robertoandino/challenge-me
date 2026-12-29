@@ -17,6 +17,7 @@ type Level = (typeof LEVELS)[number];
 
 interface TrainingLogModalProps {
     challengeTitle: string;
+    challengeId: number | null;
     onClose: () => void;
     onSave: (log: TrainingLog) => void;
 }
@@ -31,7 +32,7 @@ function MoodPicker({ legend, value, onChange }: MoodPickerProps) {
     return (
         <fieldset className="log-field">
             <legend>{legend}</legend>
-            <div className="mood-row"></div>
+            <div className="mood-row">
                 {MOODS.map((m) => (
                     <button
                         key={m.emoji}
@@ -45,6 +46,7 @@ function MoodPicker({ legend, value, onChange }: MoodPickerProps) {
                         {m.emoji}
                     </button>
                 ))}
+            </div>
         </fieldset>
     )
 }
