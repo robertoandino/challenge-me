@@ -3,19 +3,15 @@ import ProfileMenu from "../ProfileMenu/ProfileMenu";
 import "./Header.css";
 
 interface HeaderProps {
-    dailyChallenge: string;
     completedCount: number;
     streakCount: number;
-    onUseDaily: () => void;
     profileOpen: boolean;
     setProfileOpen: Dispatch<SetStateAction<boolean>>;
 }
 
 function Header({
-    dailyChallenge,
     completedCount,
     streakCount,
-    onUseDaily,
     profileOpen,
     setProfileOpen,
 }: HeaderProps) {
@@ -64,11 +60,8 @@ function Header({
 
                 {profileOpen && (
                     <ProfileMenu
-                        dailyChallenge={dailyChallenge}
                         completedCount={completedCount}
                         streakCount={streakCount}
-                        onUseDaily={onUseDaily}
-                        onClose={() => setProfileOpen(false)}
                     />
                 )}
             </div>
