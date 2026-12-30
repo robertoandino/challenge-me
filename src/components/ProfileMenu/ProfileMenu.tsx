@@ -4,11 +4,8 @@ import { KEYS, loadTheme, readJSON, saveTheme, type Theme } from "../../utils/st
 import "./ProfileMenu.css"
 
 interface ProfileMenuProps {
-    dailyChallenge: string;
     completedCount: number;
     streakCount: number;
-    onUseDaily: () => void;
-    onClose: () => void;
 };
 
 const initialsOf = (name: string) =>
@@ -20,7 +17,7 @@ const initialsOf = (name: string) =>
         .join("")
         .toUpperCase() || "?";
 
-function ProfileMenu({ dailyChallenge, completedCount, streakCount, onUseDaily, onClose}: 
+function ProfileMenu({ completedCount, streakCount}: 
     ProfileMenuProps) {
     const navigate = useNavigate();
 
@@ -33,11 +30,6 @@ function ProfileMenu({ dailyChallenge, completedCount, streakCount, onUseDaily, 
         setTheme(next);
         document.documentElement.setAttribute("data-theme", next);
         saveTheme(next);
-    }
-
-    const useDaily = () => {
-        onUseDaily();
-        onClose();
     }
 
     return (
@@ -61,16 +53,6 @@ function ProfileMenu({ dailyChallenge, completedCount, streakCount, onUseDaily, 
                     <span className="pm-stat-label">completed</span>
                 </div>
             </div>
-
-            {dailyChallenge && (
-                <div className="pm-daily">
-                    <p className="pm-label">Today's challenge</p>
-                    <p className="pm-daily-text">{dailyChallenge}</p>
-                    <button type="button" className="pm-daily-btn" onClick={useDaily}>
-                        Do this one
-                    </button>
-                </div>   
-            )}
 
             <div className="pm-list">
                 <button type="button" className="pm-item" onClick={() => navigate("/profile")}>
